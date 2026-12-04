@@ -282,7 +282,8 @@ export function buildEvent(cfg, htmlText, baseInfo, now) {
     // tier from infobox, base only fallback
     tierOut = (d.info && d.info.tier) || baseInfo.tier || cfg.tier;
     noteOut = baseInfo.note || "";
-    dateText = baseInfo.date_text || "";
+    // 兜底清洗：上游 date_text 曾混入 </span> 残片，绝不能把标签带进页面
+    dateText = (baseInfo.date_text || "").replace(/<[^>]*>/g, "").trim();
   } else {
     tierOut = (d.info && d.info.tier) || cfg.tier;
     noteOut = "";
@@ -421,7 +422,8 @@ export function parseFalconsUpcoming(html) {
     const name = (nm[2] || "").trim() || page;
     const date = /tournaments-list-item__date">(.*?)<\/div>/.exec(b);
     const tier = /tournament-badge__text">(.*?)<\//.exec(b);
-    const dateText = date ? date[1].replace(/&[a-z]+;/g, (e) => ({ "&amp;": "&", "&lt;": "<", "&gt;": ">", "&quot;": '"' }[e] || e)).trim() : "";
+    // 去掉标签：新版页面 date 格里混入了 </span> 残片，别把它带进 date_text
+    const dateText = date ? date[1].replace(/<[^>]*>/g, "").replace(/&[a-z]+;/g, (e) => ({ "&amp;": "&", "&lt;": "<", "&gt;": ">", "&quot;": '"' }[e] || e)).trim() : "";
     const tierV = tier ? tier[1].trim() : "";
     if (!page || !page.includes("/")) {
       const lk = /href="(\/counterstrike\/[^"]+)"/.exec(b);
