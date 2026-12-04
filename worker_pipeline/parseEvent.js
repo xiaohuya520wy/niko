@@ -253,8 +253,46 @@ export function parseUpcoming(h, limit = 16) {
   return out.slice(0, limit);
 }
 export function upcomingGeneric(h, defaultBo = "", limit = 16) {
+  h = prep(h);   // 新版 Liquipedia 把 class 里的下划线写成 &#95;，先归一化
   const out = [];
   const seen = new Set();
+  /* 2026-12 Liquipedia 改版：赛事页的「Upcoming Matches」从 match-info-opponent-row
+     改成 match-ticker-card 轮播卡片（opponent 块里是 <a title="队名">）。旧解析器
+     一个队名都挖不到，赛程全变 TBD vs TBD，首页因此永远显示「对手待定」。
+     先按新结构解析 ticker 卡片，再走旧 timer-object 兜底。 */
+  const tickers = [...h.matchAll(/<div class="match-ticker-card"[^>]*data-match-timestamp="(\d+)"[^>]*>/g)];
+  for (const tc of tickers) {
+    const ts = parseInt(tc[1], 10);
+    if (!Number.isFinite(ts)) continue;
+    const blk = h.slice(tc.index, tc.index + 9000);
+    const opp = [...blk.matchAll(/<div class="match-ticker-card__opponent(?:"|\s)/g)];
+    // 每个对手块 cut 到下一个块，避免把第二支队的名字混进第一支
+    const sides = opp.slice(0, 2).map((o, i) => {
+      const end = opp[i + 1] ? opp[i + 1].index : o.index + 4000;
+      const seg = blk.slice(o.index, end);   // opp/o.index 已是相对 blk 的偏移
+      const nm = opponentName(seg);
+      const sc = /match-ticker-card__opponent-score[^>]*>\s*(\d+)/.exec(seg);
+      return { name: nm, score: sc ? parseInt(sc[1], 10) : null };
+    });
+    if (sides.length < 2) continue;
+    const hdr = /match-ticker-card__header[\s\S]{0,600}?<div>([^<]*)<\/div>/.exec(blk);
+    const meta = hdr ? htmlUnescape(hdr[1]).trim() : "";
+    const boM = /\((Bo\d)\)/.exec(meta) || /\b(Bo\d)\b/i.exec(meta);
+    const key = `${ts}|${sides[0].name}|${sides[1].name}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push({
+      stage: meta.replace(/\s*-\s*Bo\d.*$/i, "").trim() || "即将开赛",
+      bo: boM ? boM[1] : defaultBo,
+      ts,
+      a: { name: sides[0].name, full: sides[0].name, short: "", score: sides[0].score, win: false },
+      b: { name: sides[1].name, full: sides[1].name, short: "", score: sides[1].score, win: false },
+    });
+    if (out.length >= limit) return out.slice(0, limit);
+  }
+  /* ticker 卡片已给出真实对阵时，不要再走旧 timer-object 兜底——
+     同一批场次会被旧逻辑再解析成 TBD vs TBD，混进赛程误导用户。 */
+  if (out.length) return out.slice(0, limit);
   for (const m of h.matchAll(/timer-object[^>]*data-timestamp="(\d+)"/g)) {
     const ts = parseInt(m[1], 10);
     const blk = h.slice(m.index, m.index + 4000);
