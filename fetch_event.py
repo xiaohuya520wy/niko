@@ -409,7 +409,7 @@ def build_event(cfg, html_text, base_info, now):
             de = parse_end_from_date_text(base_info.get("date_text"), now.year)
             if de:
                 end_iso = de
-        date_text = base_info.get("date_text") or date_text
+        date_text = base_info.get("date_text") or ""
         # tier 以赛事页 infobox 为准（Liquipedia 权威），base/手填只作兑底
         tier = ((d.get("info") or {}).get("tier")
                 or base_info.get("tier") or cfg["tier"])
@@ -600,7 +600,9 @@ def parse_falcons_upcoming(html: str):
         name = nm.group(2).strip() or page
         date = re.search(r'tournaments-list-item__date">(.*?)</div>', b, re.S)
         tier = re.search(r'tournament-badge__text">(.*?)</', b, re.S)
-        date_text = unescape(date.group(1)).strip() if date else ""
+        # 去掉标签：新版 tournaments-list-item__date 里混入了 </span> 残片，
+        # 直接 strip 会把 HTML 碎片带进 date_text（2026-12 实测 "Nov 24 – Dec 13</span>"）。
+        date_text = re.sub(r'<[^>]*>', '', unescape(date.group(1))).strip() if date else ""
         tier_v = tier.group(1).strip() if tier else ""
         # 兜底：title 缺失时用 href 还原页名
         if not page or "/" not in page:
