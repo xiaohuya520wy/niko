@@ -37,7 +37,7 @@
     "born": "1997 年 2 月 16 日",
     "years_active": "2009 年至今",
     "status": "现役",
-    "winnings": "$2,026,896",
+    "winnings": "$2,030,896",
     "role_liq": "突破位",
     "gear": {
       "mouse": "Razer DeathAdder V3 Pro",
@@ -70,18 +70,6 @@
   },
   "next_match": null,
   "upcoming_tournaments": [
-    {
-      "name": "PGL Major Singapore 2026",
-      "short": "PGL Major Singapore 2026",
-      "zh": "PGL Major Singapore 2026",
-      "page": "PGL/2026/Singapore",
-      "tier": "",
-      "date_text": "Nov 24 – Dec 13",
-      "start": "2027-11-24T00:00:00+00:00",
-      "end": "2027-12-13T23:59:59+00:00",
-      "status": "upcoming",
-      "url": "https://liquipedia.net/counterstrike/PGL/2026/Singapore"
-    },
     {
       "name": "PGL Bucharest 2027",
       "short": "PGL 布加勒斯特 2027",
@@ -120,7 +108,7 @@
       }
     ],
     "note": "个人 rating 数据来自 HLTV（仅逐场核对过的 5 场，其余留空不编造）；赛程与系列赛比分来自 Liquipedia。时区统一按 UTC 存储，前端转换为北京时间。",
-    "updated": "2026-12-06T07:48:15+00:00"
+    "updated": "2026-12-06T20:44:54+00:00"
   },
   "squad": [
     {
