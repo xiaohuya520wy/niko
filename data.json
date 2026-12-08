@@ -88,8 +88,8 @@
       "zh": "PGL Cluj-Napoca 2027",
       "page": "PGL/2027/Cluj-Napoca",
       "tier": "",
-      "date_text": "Feb 11–21",
-      "start": "2027-02-11T00:00:00+00:00",
+      "date_text": "Feb 13–21",
+      "start": "2027-02-13T00:00:00+00:00",
       "end": "2027-02-21T23:59:59+00:00",
       "status": "upcoming",
       "url": "https://liquipedia.net/counterstrike/PGL/2027/Cluj-Napoca"
@@ -108,7 +108,7 @@
       }
     ],
     "note": "个人 rating 数据来自 HLTV（仅逐场核对过的 5 场，其余留空不编造）；赛程与系列赛比分来自 Liquipedia。时区统一按 UTC 存储，前端转换为北京时间。",
-    "updated": "2026-12-07T08:27:06+00:00"
+    "updated": "2026-12-08T02:14:11+00:00"
   },
   "squad": [
     {
