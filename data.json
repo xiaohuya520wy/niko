@@ -93,6 +93,18 @@
       "end": "2027-02-21T23:59:59+00:00",
       "status": "upcoming",
       "url": "https://liquipedia.net/counterstrike/PGL/2027/Cluj-Napoca"
+    },
+    {
+      "name": "PGL Łódź 2027",
+      "short": "PGL Łódź 2027",
+      "zh": "PGL Łódź 2027",
+      "page": "PGL/2027/Łódź",
+      "tier": "",
+      "date_text": "Mar 20–28",
+      "start": "2027-03-20T00:00:00+00:00",
+      "end": "2027-03-28T23:59:59+00:00",
+      "status": "upcoming",
+      "url": "https://liquipedia.net/counterstrike/PGL/2027/%C5%81%C3%B3d%C5%BA"
     }
   ],
   "meta": {
@@ -108,7 +120,7 @@
       }
     ],
     "note": "个人 rating 数据来自 HLTV（仅逐场核对过的 5 场，其余留空不编造）；赛程与系列赛比分来自 Liquipedia。时区统一按 UTC 存储，前端转换为北京时间。",
-    "updated": "2026-12-28T06:49:19+00:00"
+    "updated": "2026-12-28T22:41:32+00:00"
   },
   "squad": [
     {
